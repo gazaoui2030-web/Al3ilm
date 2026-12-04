@@ -21,3 +21,11 @@ The guest catalog uses the Supabase REST API. Authentication calls Supabase Auth
 
 Official SMTP docs: https://supabase.com/docs/guides/auth/auth-smtp
 
+
+## Auth follow-up (2026-12-04)
+- Frontend commit `4f02d5d991382b15a998f1a7bea1a32c1aba2fa4`: explicit production signup redirect, confirmation-return handling with URL cleanup, error mapping, refresh concurrency guard, profile identity and preservation of active auth form during catalog load.
+- Vercel deployment `dpl_FA4AuLiapxBYjpe5H4aXCArv4zny`: READY. Firecrawl live check of `/#error=access_denied&error_code=otp_expired`: HTTP 200, login screen and localized expired-link message observed. This is a synthetic negative callback test, not proof of email delivery or positive confirmation.
+- Supabase dashboard URL/SMTP settings still require an authorized dashboard session; the available project connector has no auth settings write operation. No security settings were relaxed. Do not disable email confirmation.
+- Dashboard URL configuration: https://supabase.com/dashboard/project/wdfpzajxfoqtoryptrbe/auth/url-configuration — Site URL and exact redirect: `https://al3ilm-web.vercel.app/`.
+- SMTP: https://supabase.com/dashboard/project/wdfpzajxfoqtoryptrbe/auth/smtp — enter provider-specific settings in the dashboard only. Do not put SMTP credentials in this repository.
+- Release acceptance: after configuration, perform real confirmed signup, sign-in, upload, download byte comparison, delete, sign-out, and second-account access denial. Record only HTTP status and PASS/FAIL, never secrets or personal files. All positive authenticated E2E checks remain pending.
